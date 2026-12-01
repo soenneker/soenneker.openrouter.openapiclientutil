@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.OpenRouter.HttpClients" Version="11.0.184" />
+        <PackageReference Include="Soenneker.OpenRouter.HttpClients" Version="11.0.185" />
         <PackageReference Include="Soenneker.OpenRouter.OpenApiClient" Version="11.0.131" />
     </ItemGroup>
 </Project>
