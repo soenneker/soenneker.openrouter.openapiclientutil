@@ -18,9 +18,10 @@ public sealed class OpenRouterOpenApiClientUtil : IOpenRouterOpenApiClientUtil
 
     public OpenRouterOpenApiClientUtil(IOpenRouterOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<OpenRouterOpenApiClient>(async token =>
+        _client = new AsyncSingleton<OpenRouterOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IOpenRouterOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
