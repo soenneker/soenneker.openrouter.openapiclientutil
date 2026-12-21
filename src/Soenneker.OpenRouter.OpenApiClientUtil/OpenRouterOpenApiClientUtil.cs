@@ -14,6 +14,7 @@ namespace Soenneker.OpenRouter.OpenApiClientUtil;
 /// <inheritdoc cref="IOpenRouterOpenApiClientUtil" />
 public sealed class OpenRouterOpenApiClientUtil : IOpenRouterOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<OpenRouterOpenApiClient> _client;
 
     public OpenRouterOpenApiClientUtil(IOpenRouterOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class OpenRouterOpenApiClientUtil : IOpenRouterOpenApiClientUtil
             var clientProvider = (IOpenRouterOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new OpenRouterOpenApiClient(requestAdapter);
         });
